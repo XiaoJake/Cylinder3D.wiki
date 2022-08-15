@@ -1,0 +1,10 @@
+[Welcome to the Cylinder3D wiki!
+](https://mp.weixin.qq.com/s?__biz=MzkyMzI3MTA0Mw==&mid=2247526544&idx=5&sn=98f23a30bd85747c168547042689b0c6&chksm=c1e5827cf6920b6a6f86fe9db0700137cc59aa59775f8e27ac372c1adb230f34fec80e755ec3&mpshare=1&scene=1&srcid=0802Q2j3eGJYfI6V5OUimyPM&sharer_sharetime=1659448419663&sharer_shareid=27659cfc69b2d1e23cce8713b78021ba&version=4.0.8.6027&platform=win#rd)
+
+做了什么
+对于室外驾驶场景中大规模LiDAR点云分割，常用的方法是将点云投影到二维空间，再通过2D卷积对其进行处理。这样做虽然有不错的表现，但它丢弃了点云的三维拓扑和几何关系信息。一种减少这种信息丢失的方法是对点云使用立方体划分的体素化再通过3D卷积对其进行处理，但这种方法得到的改善相当有限，因为室外点云还具有稀疏性和密度不均匀性。这篇论文提出了Cylinder3D：
+
+针对点云的稀疏性和密度不均匀性，对点云进行圆柱体划分的体素化
+使用不对称的3D卷积网络来生成体素级输出
+引入逐点细化模块，减少了因体素化带来的标签干扰
+Cylinder3D在SemanticKITTI和nuScenes点云分割数据集上的表现达到当时的第一，并且能很好地推广到LiDAR全景分割和三维检测的任务中。
